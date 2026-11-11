@@ -1,4 +1,5 @@
 def make_intervals(S, R):
+    """Turn sprinkler positions and radius into (left, right) intervals."""
     intervals = []
     for position, radius in zip(S, R):
         intervals.append((position - radius, position + radius))
