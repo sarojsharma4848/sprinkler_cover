@@ -1,3 +1,5 @@
+from itertools import product
+
 def make_intervals(S, R):
     """Turn sprinkler positions and radius into (left, right) intervals."""
     intervals = []
@@ -16,7 +18,7 @@ if __name__ == "__main__":
     S = [3, 7, 12]
     R = [2, 2, 1]
     intervals = make_intervals(S, R)
-    print(intervals)
-    print(is_watered(2, intervals))
-    print(is_watered(10, intervals))
-    print(is_watered(11, intervals))
+    s = len(intervals)
+    for is_on in product([False, True], repeat=s):   #produces every combination of s on/off switches.
+        selected = [intervals[i] for i in range(s) if is_on[i]]  #builds the list of intervals that are switched on
+        print(is_on, selected)
