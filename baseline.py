@@ -43,3 +43,13 @@ def baseline(O, C, S,R):
             optimal_sprinkler_choice = [i for i in range(s) if is_on[i]]    #saves the sprinkler numbers that are on
 
     return fewest_wet_cacti, optimal_sprinkler_choice    # returns least no. of cacti watered and combinatiob of sprinklers that are turned on
+
+if __name__ == "__main__":
+    O = [2, 11]
+    C = [4, 8, 14]
+    S = [3, 7, 12]
+    R = [2, 2, 1]
+
+    count, choice = baseline(O, C, S, R)
+    print("Sprinklers turned on (positions):", [S[i] for i in choice])
+    print("Cacti watered:", count)
