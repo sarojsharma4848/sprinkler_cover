@@ -1,5 +1,11 @@
 from baseline import make_intervals
 
+def cacti_count_in_range(cacti, low, high):
+    count = 0
+    for x in cacti:
+        if low <= x <= high:
+            count += 1
+    return count
 
 def faster(O, C, S, R):
     # no orange, no need to water the plants
@@ -11,7 +17,11 @@ def faster(O, C, S, R):
     s = len(intervals)
     sprinklers = [(intervals[i][0], intervals[i][1], i) for i in range(s)]
     sprinklers.sort()
-    return sprinklers
+    wet_counts = []
+    for left, right, number in sprinklers:
+        wet_counts.append(cacti_count_in_range(C, left, right))
+
+    return wet_counts
 
 
 if __name__ == "__main__":
