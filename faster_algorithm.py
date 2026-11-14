@@ -63,9 +63,11 @@ def faster(O, C, S, R):
                     new_wet += 1
 
             cost = best[j] + new_wet
-            print("place", i, "after place", j, "costs", cost)
+            if best[i] is None or cost < best[i]:
+                best[i] = cost
+                previous[i] = j
 
-    return best
+    return best, previous
 
 
 if __name__ == "__main__":
