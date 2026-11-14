@@ -56,15 +56,23 @@ def faster(O, C, S, R):
             if tree_in_gap:
                 continue
 
-            print("place", i, "can follow place", j)
+            # count newly wet cacti to find additional cost for added splinkers
+            new_wet = 0
+            for cactus in C:
+                if left <= cactus <= right and cactus > right_j:
+                    new_wet += 1
+
+            cost = best[j] + new_wet
+            print("place", i, "after place", j, "costs", cost)
+
     return best
 
 
 if __name__ == "__main__":
-    O = [2, 9]
-    C = [4, 6, 12]
-    S = [7, 3, 5, 10]
-    R = [5, 2, 1, 2]
+    O = [2, 9, 16]
+    C = [4, 6, 12, 14]
+    S = [7, 3, 5, 10, 16]
+    R = [5, 2, 1, 2, 1]
 
     print(faster(O, C, S, R))
     print(faster([], C, S, R))
