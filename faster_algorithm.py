@@ -15,13 +15,19 @@ def faster(O, C, S, R):
     intervals = make_intervals(S, R)
 
     s = len(intervals)
+    # sort splinkers from left to right
     sprinklers = [(intervals[i][0], intervals[i][1], i) for i in range(s)]
     sprinklers.sort()
 
+    # best[i] = fewest wet cacti in a valid chain ending at sprinkler i.
     best = [None] * s
+    # Previous[i] = the sprinkler just before i in that chain.
+    previous = [None] * s
+
     for i in range(s):
         left, right, number = sprinklers[i]
 
+        # check if the splinker i can be the first one to be switched on
         tree_on_left = False
         for tree in O:
             if tree < left:
@@ -30,6 +36,17 @@ def faster(O, C, S, R):
 
         if not tree_on_left:
             best[i] = cacti_count_in_range(C, left, right)
+            
+        for j in range(i):
+            if best[j] is None:
+                continue
+
+            left_j, right_j, number_j = sprinklers[j]
+
+            if left_j >= left or right_j >= right:
+                continue
+
+            print("place", i, "can follow place", j)
     return best
 
 
