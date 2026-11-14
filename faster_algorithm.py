@@ -36,14 +36,24 @@ def faster(O, C, S, R):
 
         if not tree_on_left:
             best[i] = cacti_count_in_range(C, left, right)
-            
+
         for j in range(i):
             if best[j] is None:
                 continue
 
             left_j, right_j, number_j = sprinklers[j]
 
+            # skip overlapped sprinklers
             if left_j >= left or right_j >= right:
+                continue
+
+            # make sure that the orange tree shouldn't sit between i and j
+            tree_in_gap = False
+            for tree in O:
+                if right_j < tree < left:
+                    tree_in_gap = True
+                    break
+            if tree_in_gap:
                 continue
 
             print("place", i, "can follow place", j)
