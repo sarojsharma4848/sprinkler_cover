@@ -66,8 +66,23 @@ def faster(O, C, S, R):
             if best[i] is None or cost < best[i]:
                 best[i] = cost
                 previous[i] = j
+    # splinker chain must cover the last orange tree 
+    last_tree = max(O)
+    fewest_wet_cacti = None
+    last = None     # last splinker in the best chain so far
 
-    return best, previous
+    for i in range(s):
+        left, right, number = sprinklers[i]
+
+        #skip if there's no valid chain or the splinker doens't cover the last tree
+        if best[i] is None or right < last_tree:
+            continue
+
+        if fewest_wet_cacti is None or best[i] < fewest_wet_cacti:
+            fewest_wet_cacti = best[i]
+            last = i
+
+    return fewest_wet_cacti, last
 
 
 if __name__ == "__main__":
