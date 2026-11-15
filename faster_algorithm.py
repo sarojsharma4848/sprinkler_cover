@@ -82,7 +82,19 @@ def faster(O, C, S, R):
             fewest_wet_cacti = best[i]
             last = i
 
-    return fewest_wet_cacti, last
+        if fewest_wet_cacti is None:
+            return None, None
+
+    # Backtrack to list the sprinklers in the chain and return the fewest wet cacti
+    optimal_sprinkler_choice = []
+    while last is not None:
+        # take the sprinkler at the 'last' position and pick out its third part, the original number we stored back
+        optimal_sprinkler_choice.append(sprinklers[last][2])
+        last = previous[last]       #step back to the sprinkler that came before in the chain
+
+    optimal_sprinkler_choice.sort()
+
+    return fewest_wet_cacti, optimal_sprinkler_choice
 
 
 if __name__ == "__main__":
