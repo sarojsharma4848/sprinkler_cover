@@ -98,10 +98,11 @@ def faster(O, C, S, R):
 
 
 if __name__ == "__main__":
-    O = [2, 9, 16]
-    C = [4, 6, 12, 14]
-    S = [7, 3, 5, 10, 16]
-    R = [5, 2, 1, 2, 1]
+    O = [2, 11]
+    C = [4, 8, 14]
+    S = [3, 7, 12]
+    R = [2, 2, 1]
 
-    print(faster(O, C, S, R))
-    print(faster([], C, S, R))
+    count, choice = faster(O, C, S, R)
+    print("Sprinklers turned on (positions):", [S[i] for i in choice])
+    print("Cacti watered:", count)
