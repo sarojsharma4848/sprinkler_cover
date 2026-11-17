@@ -22,3 +22,14 @@ if __name__ == "__main__":
         faster_seconds = time.perf_counter() - start
 
         print(s, round(baseline_seconds, 4), round(faster_seconds, 6))
+
+    print()
+    print("sprinklers, faster seconds")
+    for s in [250, 500, 1000, 2000, 4000]:
+        O, C, S, R = random_instance(s, 40, 60, s)
+
+        start = time.perf_counter()
+        faster(O, C, S, R)
+        faster_seconds = time.perf_counter() - start
+
+        print(s, round(faster_seconds, 4))
